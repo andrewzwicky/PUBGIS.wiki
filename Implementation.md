@@ -3,8 +3,8 @@ PUBGIS first determines whether the minimap is actually being displayed in the c
  PUBGIS then uses template matching to attempt to match the minimap with the correct section on the full map.  This technique "slides" the template image across the full image, comparing the matches at each point.  The best match that above the acceptability threshold is selected, and the coordinates are calculated from the location.
 
 <p align="center">
-  <img src="docs\example_minimap.jpg" width="45%">
-  <img src="docs\example_minimap_location.jpg" width="45%">
+  <img src="https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/example_minimap.jpg" width="45%">
+  <img src="https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/example_minimap_location.jpg" width="45%">
 </p>
 
 ### Limitations
