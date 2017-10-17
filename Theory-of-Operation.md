@@ -11,5 +11,41 @@ In practice, PUBGIS makes many adjustments and corrections to ensure accuracy an
 ## Procedure
 Our goal is to get a series of `unscaled` player positions.  What steps do we need to take to make this happen?
 
-### Map Scaling
-First, it's important to note that because PUBGIS accepts input from many different resolutions, the input minimap may be differently sized.  For example, the minimap size from `1920x1080` input is `252` pixels and the minimap from `2560x1440` input is `335` pixels. ([SUPPORTED_RESOLUTIONS] https://github.com/andrewzwicky/PUBGIS/blob/master/pubgis/minimap_iterators/generic.py#L1)).  For all resolutions, the minimap represents a scaled down version of the `full_map`.  This means if we tried to overlay a minimap on the 
+## Map Preparation
+First, it's important to note that because PUBGIS accepts input from many different resolutions, the input minimap may be differently sized.  For example, the minimap size from `1920x1080` input is `252` pixels and the minimap from `2560x1440` input is `335` pixels. ([SUPPORTED_RESOLUTIONS] https://github.com/andrewzwicky/PUBGIS/blob/master/pubgis/minimap_iterators/generic.py#L1)).  For all resolutions, the minimap represents a scaled down version of the `full_map`.  This means if we tried to overlay a minimap on the full map, we'd get something like this:
+
+![Map Scaling](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/theory_of_operation/scaling_example.jpg)
+
+
+To address this, the `full_map` is scaled based on the input minimap size to make a `scaled_map`.
+
+For the template matching, we want the images to be grayscale as well.  To be honest, I'm not sure exactly why the images should be grayscale, but my best guess is that it eliminates color variances and speeds up the comparison of the two images.  In any case, we need our `scaled_map` to be grayscale as well.
+
+## Template Matching
+The template matching itself provides an array of correlations showing where the most likely match for our minimap is.  This looks something like this:
+
+![Template Match Result](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/theory_of_operation/template_match_example.jpg)
+
+The bright area highlighted in red shows the likeliest match for our minimap.  To get the likeliest area, simply find the minimum value in the array, and that will give you the coordinates for the match.  The correlation of the match will be stored as `template_match_result`.
+
+## Match Validation
+Template matching will always return a result, so it's important that we filter out potential bad matches.  This match validation is done by comparing two measures to a set of thresholds.
+
+### 1. Color Difference
+To determine if the supplied area of the screen is even a minimap, we take the difference of the color that should be occupied by the player indicator in the minimap, and the color of the area around it.  This is stored as `color_diff`.
+For example:
+
+![Successful Match](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/theory_of_operation/color_diff_good_example.jpg)
+
+![Unsuccessful Match](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/theory_of_operation/color_diff_bad_example.jpg)
+
+### 2. Template Match Correlation
+From our template match, we received a correlation, telling us how close of a fit our potential match is.
+
+Using this information, compare both the `color_diff` and `template_match_result` against a set of thresholds.  In summary, the more closely correlated the match is, the larger color difference is acceptable.  For example, if someone has their inventory open and the minimap looks like this:
+
+That's likely to be both a low `color_diff` and low `template_match_result`.  However, if they have the full-screen map open, we might see something like this:
+
+Which may fit the map well, but has no color difference in the surroundings.
+
+Basically, we're trying to filter out minimaps by ensuring the player icon is present, and it can be matched reasonably well to a position on the minimap.
