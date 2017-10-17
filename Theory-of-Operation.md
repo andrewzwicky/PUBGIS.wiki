@@ -12,7 +12,7 @@ In practice, PUBGIS makes many adjustments and corrections to ensure accuracy an
 Our goal is to get a series of `unscaled` player positions.  What steps do we need to take to make this happen?
 
 ## Map Preparation
-First, it's important to note that because PUBGIS accepts input from many different resolutions, the input minimap may be differently sized.  For example, the minimap size from `1920x1080` input is `252` pixels and the minimap from `2560x1440` input is `335` pixels. ([SUPPORTED_RESOLUTIONS] https://github.com/andrewzwicky/PUBGIS/blob/master/pubgis/minimap_iterators/generic.py#L1)).  For all resolutions, the minimap represents a scaled down version of the `full_map`.  This means if we tried to overlay a minimap on the full map, we'd get something like this:
+First, it's important to note that because PUBGIS accepts input from many different resolutions, the input minimap may be differently sized.  For example, the minimap size from `1920x1080` input is `252` pixels and the minimap from `2560x1440` input is `335` pixels. (see [SUPPORTED_RESOLUTIONS](https://github.com/andrewzwicky/PUBGIS/blob/master/pubgis/minimap_iterators/generic.py#L1)).  For all resolutions, the minimap represents a scaled down version of the `full_map`.  This means if we tried to overlay a minimap on the full map, we'd get something like this:
 
 ![Map Scaling](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/theory_of_operation/scaling_example.jpg)
 
