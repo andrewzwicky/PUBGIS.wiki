@@ -1,6 +1,6 @@
 # Overview
 
-This document outlines the approach that PUBGIS uses to determine the players location as accurately as possible.
+This document outlines the approach that PUBGIS uses to determine the players location as accurately as possible.  It assumes a basic level of familiarity with PUBG and what PUBGIS is trying to accomplish.
 
 The first component of the matching is the `full_map`.  This is the unmodified, full-scale map that PUBG uses.  It is stored at `PUBGIS/pubgis/images/full_map.jpg`.  `unscaled` positions are (x,y) coordinates on this map.
 
@@ -62,3 +62,16 @@ We're trying to filter out invalid minimaps by ensuring the player icon is prese
 
 ## Unscaled Position
 Now that the `scaled_position` has been found, that will be unscaled to properly identify the position on the `full_map`.
+
+### First Match
+Just because our `unscaled_position` was returned valid doesn't mean that we can actually use it.  Because of the repetition in the water tiles, it's likely that if the first match is done over water, it will be in the incorrect location.  There are many places in the water that present identical minimaps.  Without prior context of where the player came from, these can't be differentiated.
+
+Because of this, there is a land_mask that `unscaled_positions` are compared against:
+
+![Land Mask](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/pubgis/images/land_mask.jpg)
+
+If this is the first found match, it must be on land for it to be processed properly.  Once the first land match has been found, this information can be used to narrow the search on subsequent template matches.
+
+## Next Matches
+
+### Context
