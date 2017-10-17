@@ -42,10 +42,23 @@ For example:
 ### 2. Template Match Correlation
 From our template match, we received a correlation, telling us how close of a fit our potential match is.
 
-Using this information, compare both the `color_diff` and `template_match_result` against a set of thresholds.  In summary, the more closely correlated the match is, the larger color difference is acceptable.  For example, if someone has their inventory open and the minimap looks like this:
+Using this information, compare both the `color_diff` and `template_match_result` against a set of thresholds.  In summary, the more closely correlated the match is, the larger color difference is acceptable.  
 
-That's likely to be both a low `color_diff` and low `template_match_result`.  However, if they have the full-screen map open, we might see something like this:
+For example, if someone has their inventory open and the minimap looks like this:
 
-Which may fit the map well, but has no color difference in the surroundings.
+![Inventory](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/tests/bad/2017-09-07_22-13-14_69.jpg)
 
-Basically, we're trying to filter out minimaps by ensuring the player icon is present, and it can be matched reasonably well to a position on the minimap.
+That's likely to be both a low `color_diff` and low `template_match_result`.
+
+***
+
+However, if they have the full-screen map open, we might see something like this:
+
+![Full Map](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/tests/bad/gamescom_squads_g1_tsm_aimpr_42300.jpg)
+
+Which may fit the map well (high `template_match_result`), but has low `color_diff`, so can be thrown out.
+
+We're trying to filter out invalid minimaps by ensuring the player icon is present, and it can be matched reasonably well to a position on the minimap.
+
+## Unscaled Position
+Now that the `scaled_position` has been found, that will be unscaled to properly identify the position on the `full_map`.
