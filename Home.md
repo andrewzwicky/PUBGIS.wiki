@@ -1,5 +1,9 @@
 Welcome to the PUBGIS wiki!
 
-If you want to learn how to use PUBGIS as a python module, go to the [Development](https://github.com/andrewzwicky/PUBGIS/wiki/Development) page.
+If you want to:
 
-If you want to learn how PUBGIS works, go to the [Theory of Operation](https://github.com/andrewzwicky/PUBGIS/wiki/Theory-of-Operation) page.
+1. Learn how to use PUBGIS, read [Usage].
+
+2. Use PUBGIS in your own python program, read [Development](https://github.com/andrewzwicky/PUBGIS/wiki/Development).
+
+3. Learn how PUBGIS works, read [Theory of Operation](https://github.com/andrewzwicky/PUBGIS/wiki/Theory-of-Operation).
