@@ -2,6 +2,12 @@ If you're interested in learning how to use PUBGIS, this is the right place.
 
 When PUBGIS is started, you'll see this screen (without the numbers):
 
+![main screen](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/usage.png)
+
+If you click the **Live** tab (2), you'll see this screen:
+
+![live tab](https://raw.githubusercontent.com/andrewzwicky/PUBGIS/master/docs/usage_live.png)
+
 In this screenshot, the selectable items are highlighted and will be explained one-by-one below.
 
 ## Input
