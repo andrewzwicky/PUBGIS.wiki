@@ -15,12 +15,31 @@ In order for PUBGIS to analyze the gameplay, you must either supply a video file
 ## Input Parameters
 
 If you selected Video:
-3. Video file.  This is the path to the video file on your computer.  You can browse to the file, or drag it right into PUBGIS.
 
-4. **Landing Time**  This is the time in the video where you land your initial parachute.  This is most useful if there are several games in one video.
+3. **Video file**:  The path to the video file on your computer.  You can browse to the file, or drag it right into PUBGIS.
 
-5. **Output File**  This is the final output image file.  This will be auto-populated, but you can change it if you like.
+4. **Landing Time**:  The time in the video where you land your initial parachute.  This is most useful if there are several games in one video.
 
-6. **Death Time**  This is the time in the video where you died.  This is useful if you were playing a squads game and spectated your teammates after you died.  If the video continues to analyze this section, it may provide incorrect information.
+5. **Output File**:  The final output image file.  This will be auto-populated, but you can change it if you like.
 
-### Path Information
+6. **Death Time**:  The time in the video where you died.  This is useful if you were playing a squads game and spectated your teammates after you died.  If the video continues to analyze this section, it may provide incorrect information.
+
+## Output Parameters
+
+7. **Path Color**: You can change the path color and transparency here.
+
+8. **Path Thickness**: This changes the thickness of the output path.
+
+9. **Time Step**:  This changes how frequently the position is updated.  A faster update means more detail in the path, but processing will take more time.
+
+12.  **Disable Preview**:  Disabling the preview saves a small amount of CPU loading, most obvious during live recordings.
+
+13. **Output JSON**:  If selected, an additional JSON file with coordinates will be created.  Only used for debugging at this time.
+
+14. **Output Full Map**:  If selected, the output image file will not be cropped, and will be the full size map.
+
+## Start/Stop
+
+10. **Process**:  Pressing Process will begin analyzing the game.
+
+11. **Stop**:  Stop will stop the processing and output the path that has been analyzed so far.
