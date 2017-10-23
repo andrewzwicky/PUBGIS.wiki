@@ -2,7 +2,7 @@ Welcome to the PUBGIS wiki!
 
 If you want to:
 
-1. Learn how to use PUBGIS, read [Usage].
+1. Learn how to use PUBGIS, read [Usage](https://github.com/andrewzwicky/PUBGIS/wiki/Usage).
 
 2. Use PUBGIS in your own python program, read [Development](https://github.com/andrewzwicky/PUBGIS/wiki/Development).
 
