@@ -12,7 +12,7 @@ In this screenshot, the selectable items are highlighted and will be explained o
 
 In order for PUBGIS to analyze the gameplay, you must either supply a video file, or start PUBIS recording as you play.  These tabs control which input will be used.  Select either Video or Live, then processed to input any additional information you need.
 
-## Input Parameters
+## Video Input Parameters
 
 If you selected Video:
 
@@ -46,3 +46,8 @@ If you selected Video:
 
 14. **Output Full Map**:  If selected, the output image file will not be cropped, and will be the full size map.
 
+## Live Input Parameters
+
+15. **Monitor**: Select the monitor which you'll be playing on
+
+16. **Output Directory**:  This is the directory where output files will be placed.  They will be automatically named.
