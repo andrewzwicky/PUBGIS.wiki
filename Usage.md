@@ -24,7 +24,7 @@ If you selected Video:
 
 6. **Death Time**:  The time in the video where you died.  This is useful if you were playing a squads game and spectated your teammates after you died.  If the video continues to analyze this section, it may provide incorrect information.
 
-## Output Parameters
+## Display Parameters
 
 7. **Path Color**: You can change the path color and transparency here.
 
@@ -32,14 +32,17 @@ If you selected Video:
 
 9. **Time Step**:  This changes how frequently the position is updated.  A faster update means more detail in the path, but processing will take more time.
 
+## Start/Stop
+
+10. **Process**:  Pressing Process will begin analyzing the game.
+
+11. **Stop**:  Stop will stop the processing and output the path that has been analyzed so far.
+
+## Output Parameters
+
 12.  **Disable Preview**:  Disabling the preview saves a small amount of CPU loading, most obvious during live recordings.
 
 13. **Output JSON**:  If selected, an additional JSON file with coordinates will be created.  Only used for debugging at this time.
 
 14. **Output Full Map**:  If selected, the output image file will not be cropped, and will be the full size map.
 
-## Start/Stop
-
-10. **Process**:  Pressing Process will begin analyzing the game.
-
-11. **Stop**:  Stop will stop the processing and output the path that has been analyzed so far.
